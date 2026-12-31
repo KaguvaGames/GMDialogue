@@ -1,0 +1,33 @@
+title: Crowd
+subtitle: plain
+when: always
+---
+=> Guard: Move along.
+=> Guard: Nice weather, for a siege.
+=> Guard: My feet hurt.
+===
+title: Crowd
+subtitle: night
+when: $night
+---
+Guard: Who goes there? Show your face!
+===
+title: Crowd
+subtitle: hero
+when: $hero
+---
+Guard: It is really you! The one with the dragon!
+===
+title: Crowd
+subtitle: hero_at_night
+when: $hero
+when: $night
+when: once
+---
+Guard: A hero, at this hour? Quick, come in. The king is waiting.
+===
+title: Setup
+---
+<<declare $night = false>>
+<<declare $hero = false>>
+===

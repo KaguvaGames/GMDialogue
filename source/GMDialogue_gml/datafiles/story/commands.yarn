@@ -1,0 +1,17 @@
+title: Start
+---
+Robot: The story tells the game what to do, with commands.
+<<walk left>>
+Robot: That was walk left. The story waited until I was there.
+<<walk right>>
+<<colour green>>
+Robot: And colour green doesn't wait.
+-> Jump, please
+    <<jump_up 3>>
+    Robot: Three times. The number came from the story.
+-> Another colour
+    <<colour {random_colour()}>>
+    Robot: This one was picked by a function of the game.
+<<walk middle>>
+<<jump Start>>
+===

@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMDialogue_markup",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMDialogue_markup",
+  "parent":{"name":"GMDialogue","path":"folders/GMDialogue.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,63 @@
+#author:us
+title: Start
+tags: one two
+mood: calm
+---
+<<enum Tool>>
+<<case Rope>>
+<<case Lamp>>
+<<endenum>>
+<<declare $tool = Tool.Lamp>>
+<<declare $gold = 5>>
+<<declare $name = "Mae">>
+<<declare $open = false>>
+<<declare $rich = $gold > 10>>
+{$name}: I have {$gold} gold, "quotes", a comma #line:l1 #proud
+Another line, {1 / 3} #shadow_no
+-> Take more <<if $gold < 100>> #line:l2
+    <<set $gold += 10>>
+    <<give {"gold"} {10}>>
+-> Look <<once>>
+    => A rat <<if $open>>
+    => A cat <<once if not $open>>
+    => Nothing
+-> Leave
+    <<jump End>>
+<<if $rich and visited("Side")>>
+Rich!
+<<elseif $tool == .Lamp>>
+Light
+<<else>>
+Dark
+<<endif>>
+<<detour {"Si" + "de"}>>
+<<once>>
+once
+<<else>>
+again
+<<endonce>>
+<<jump Group>>
+===
+title: Side
+---
+side
+<<return>>
+===
+title: Group
+when: once
+---
+g1
+===
+title: Group
+when: $gold > 3
+when: $open or not $open
+subtitle: gold
+---
+g2 -5 {-5} {1.5}
+===
+title: End
+tracking: always
+---
+end
+<<stop>>
+===

@@ -1,0 +1,25 @@
+title: Start
+---
+<<declare $gold = 10>>
+<<declare $rope = false>>
+<<declare $visits = 0>>
+<<declare $rich = $gold >= 30>>
+<<set $visits += 1>>
+<<if $rich>>
+    Smith: Welcome, welcome! For you, only the best.
+<<elseif $visits > 2>>
+    Smith: You again. That makes {$visits} times.
+<<else>>
+    Smith: You have {$gold} gold. Do you want the rope?
+<<endif>>
+-> Buy the rope (15 gold) <<if $gold >= 15 and not $rope>>
+    <<set $gold -= 15>>
+    <<set $rope = true>>
+    Smith: A good rope. It has held bigger ones than you.
+-> Work for an hour
+    <<set $gold += dice(6) + 2>>
+    Smith: Good work. Now you have {$gold} gold.
+-> Look around
+    Smith: Look, but don't touch.
+<<jump Start>>
+===

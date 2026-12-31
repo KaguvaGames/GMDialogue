@@ -1,0 +1,1287 @@
+#### numbers
+title: Start
+---
+{1} {1.5} {-2} {0.1} {1/3} {2/3} {10/4} {100000} {1000000} {10000000} {123456789} {0.0001} {0.00001} {1.10} {007}
+{1+2*3} {(1+2)*3} {10-3-2} {24/4/2} {7%3} {-7%3} {7.5%2} {2-(-3)} {-(2+3)} {1+-1}
+{1 < 2} {2 <= 2} {3 > 4} {4 >= 5} {1 == 1} {1 != 1} {1 is 1} {1 neq 2} {1 lt 2} {2 gt 1} {1 lte 1} {1 gte 2} {1 eq 1}
+{true and false} {true or false} {true xor true} {not true} {!false} {true && true} {false || true} {true ^ false}
+{not true or true} {not (true or true)} {true and false or true} {false or true and false} {1 < 2 and 2 < 3} {1 == 1 == true}
+{0.1 + 0.2} {0.1 + 0.2 == 0.3} {16777216 + 1} {1/0} {-1/0} {0/0} {3.0} {1000000 * 1000000} {5 % 0}
+===
+#### functions
+title: Start
+---
+{min(1,2)} {max(1,2)} {round(1.5)} {round(2.5)} {round(-1.5)} {round(2.4)} {round_places(1.2345, 2)} {round_places(2.5, 0)} {floor(1.9)} {floor(-1.1)} {ceil(1.1)} {ceil(-1.9)}
+{inc(1)} {inc(1.5)} {inc(-1.5)} {dec(1)} {dec(1.5)} {dec(-1.5)} {decimal(1.25)} {decimal(-1.25)} {int(1.9)} {int(-1.9)}
+{string(1)} {string(true)} {string("a")} {number("12.5")} {number(true)} {number("-3")} {bool("true")} {bool("False")} {bool(0)} {bool(2)}
+{format_invariant(1234.5)} {format("a {0} b", 12)} {format("{0:0}!", "x")} {format("[{0,6}]", 1)} {format("[{0,-6}]", 1)} {format("{{{0}}}", 1)}
+{string(1.5) + "x"} {"a" + "b" + "c"} {"a" == "a"} {"a" != "b"} {"10" == string(10)}
+{add_three_operands(1, 2, 3)} {shout("hey")} {shout(shout("a"))} {dummy_string()} {dummy_number() + 1} {dummy_bool()}
+{visited("Start")} {visited_count("Start")} {visited("Nowhere")}
+===
+#### breaks_number
+title: Start
+---
+before
+{number("abc")}
+after
+===
+#### breaks_bool
+title: Start
+---
+before
+{bool("yes")}
+===
+#### breaks_format
+title: Start
+---
+before
+{format("{1}", 1)}
+===
+#### text
+title: Start
+---
+Plain line
+   Line with spaces around   
+Line // with a comment
+// only a comment
+Line with a / slash and http:\/\/address
+Escaped \{braces\} \# hash \\ backslash \/ slash \< less \> more
+Escaped \[markup\] and \: colon
+\{starts with escape
+\[starts with bracket]
+Quotes "double" and 'single'
+Tag line #one #two #three:four
+Tag line 2 #one // comment
+Tag #line:abc123 #x
+Unicode: héllo, 你好, שלום, 😀 end
+😀 first
+A: Character line
+A B: Two word character
+: empty character
+A \: not a character
+A: B: two colons
+{"x"}{"y"} {"z"}
+before {1} middle {"two"} after
+Percent % and dollar $ and at @
+= equals line
+- dash line
+Ends with less <
+a < b and b > a
+one <two> three
+Tab	inside
+===
+#### tab_file
+title: Start
+tags: one two three
+colour: red // comment
+empty:
+other key: no
+---
+Line
+===
+#### headers
+title: Start
+tags: one two  three
+position: -10,20
+color:
+subtitle: hello
+url: http://x/y
+custom_key: a: b: c
+---
+Line
+===
+#### headers_after_title
+tags: x
+title: Start
+other: 1
+---
+Line
+===
+
+title: Second
+
+---
+Line 2
+===
+// comment between
+
+title: Third
+---
+===
+#### empty_node
+title: Start
+---
+===
+title: Two
+---
+hi
+<<jump Start>>
+===
+#### options
+title: Start
+---
+Question?
+-> One
+    First answer
+-> Two
+    Second answer
+    -> Two A
+        Deep A
+        -> Two A one
+            Deeper
+        -> Two A two
+    -> Two B
+        Deep B
+    After inner
+-> Three <<if false>>
+    Not reachable
+-> Four <<if 1 > 0>> #tag
+    Fourth
+-> Five {1+1} #line:five
+After all
+===
+#### options_blank
+title: Start
+---
+-> A
+    a
+
+-> B
+    b
+
+    b2
+-> C
+
+-> D
+End
+-> E
+-> F
+
+
+-> G
+Last
+===
+#### options_none
+title: Start
+---
+-> A <<if false>>
+    a
+-> B <<if 1 == 2>>
+    b
+after
+===
+#### options_once
+title: Start
+---
+-> A <<once>>
+    a
+-> B <<once if true>>
+    b
+-> C <<once if false>>
+    c
+-> D
+    d
+===
+#### nested_if
+title: Start
+---
+<<declare $a = 3>>
+<<declare $b = true>>
+<<if $a == 1>>
+    one
+<<elseif $a == 2>>
+    two
+<<elseif $a == 3 and $b>>
+    three
+    <<if $b>>
+        yes
+    <<else>>
+        no
+    <<endif>>
+<<else>>
+    other
+<<endif>>
+<<if not $b>>
+not
+<<endif>>
+-> Go <<if $b>>
+    <<if $a > 2>>
+        big
+        <<set $a = 0>>
+    <<endif>>
+-> Stay
+    <<set $b to false>>
+{$a} {$b}
+<<if $a>1>>
+tight
+<<endif>>
+===
+#### set
+title: Start
+---
+<<declare $n = 10>>
+<<declare $s = "a">>
+<<declare $t = false>>
+<<set $n += 5>>
+{$n}
+<<set $n -= 1>>
+{$n}
+<<set $n *= 2>>
+{$n}
+<<set $n /= 4>>
+{$n}
+<<set $n %= 4>>
+{$n}
+<<set $s += "b">>
+{$s}
+<<set $s = $s + "c">>
+{$s}
+<<set $t = not $t>>
+{$t}
+<<set $n to -1>>
+{$n}
+<<set $n = $n - -1>>
+{$n}
+===
+#### implicit_variables
+title: Start
+---
+{$early}
+<<set $early = 5>>
+<<set $text = "hi">>
+<<set $flag = true>>
+{$early} {$text} {$flag}
+<<set $copy = $early + 1>>
+{$copy}
+<<set $late = $later>>
+<<set $later = "x">>
+{$late}
+===
+title: Other
+---
+{$text + "!"}
+===
+#### declares
+title: Start
+---
+/// The gold you have
+<<declare $gold = 5>>
+<<declare $name = "x" as string>>
+<<declare $on = true as bool>>
+<<declare $num = -2.5 as number>> /// after
+{$gold} {$name} {$on} {$num}
+===
+#### smart
+title: Start
+---
+<<declare $gold = 5>>
+<<declare $price = 3>>
+<<declare $can_buy = $gold >= $price>>
+<<declare $twice = $gold * 2>>
+<<declare $rich = $twice > 10 and $can_buy>>
+<<declare $label = "gold: " + string($gold)>>
+{$can_buy} {$twice} {$rich} {$label}
+<<set $gold = 6>>
+{$can_buy} {$twice} {$rich} {$label}
+<<set $gold -= 4>>
+{$can_buy} {$twice} {$rich} {$label}
+<<if $can_buy>>
+yes
+<<endif>>
+===
+#### smart_set
+title: Start
+---
+<<declare $a = 1>>
+<<declare $b = $a + 1>>
+<<set $b = 3>>
+===
+#### smart_loop
+title: Start
+---
+<<declare $a = $b + 1>>
+<<declare $b = $a + 1>>
+{$a}
+===
+#### enums
+title: Start
+---
+<<enum Food>>
+    <<case Apple>>
+    <<case Orange>>
+    <<case Pear>>
+<<endenum>>
+<<enum Mood>>
+<<case Happy = "happy">>
+<<case Sad = "sad">>
+<<endenum>>
+<<enum Level>>
+    <<case Low = 10>>
+    <<case High = 20>>
+<<endenum>>
+<<declare $food = Food.Orange>>
+<<declare $mood = Mood.Sad>>
+<<declare $level = Level.High as Level>>
+{$food} {$mood} {$level}
+<<set $food = Food.Pear>>
+<<set $mood = .Happy>>
+<<set $level = .Low>>
+{$food} {$mood} {$level}
+{$food == Food.Pear} {$food != Food.Apple} {$mood == .Happy} {$mood is Mood.Sad}
+<<if $food == .Pear>>
+pear
+<<endif>>
+{Food.Apple} {string(Food.Pear)}
+===
+#### enum_errors
+title: Start
+---
+<<enum A>>
+<<case One>>
+<<case One>>
+<<endenum>>
+<<enum B>>
+<<case One = 1>>
+<<case Two = "x">>
+<<endenum>>
+<<enum C>>
+<<case One = 1>>
+<<case Two>>
+<<endenum>>
+<<enum D>>
+<<case One = 1>>
+<<case Two = 1>>
+<<endenum>>
+===
+#### enum_unknown
+title: Start
+---
+<<enum Food>>
+<<case Apple>>
+<<endenum>>
+<<declare $f = Food.Apple>>
+<<set $f = Food.Banana>>
+===
+#### commands
+title: Start
+---
+<<walk>>
+<<walk to the "red door" 5 true>>
+<<give {1+1} coins to {"Mae"}>>
+<<say hello #tag>>
+<<  spaced   out  >>
+<<wait 1>>
+<<{"dynamic"} command>>
+<<set_thing x>>
+<<iffy>>
+<<jumping jack>>
+<<x>> #hash #tag
+<<a {1} b {2} c {"\{0}"} d>>
+<<play sound.wav>>
+<<path a/b/c>>
+<<gt a > b>>
+<<elsewhere>>
+<<stop>>
+never
+===
+#### jumps
+title: Start
+---
+start
+<<jump Middle>>
+not here
+===
+title: Middle
+---
+<<declare $where = "End">>
+middle
+<<jump {$where}>>
+===
+title: End
+---
+end
+===
+#### jump_missing
+title: Start
+---
+<<jump Nowhere>>
+===
+#### jump_missing_expression
+title: Start
+---
+before
+<<jump {"No" + "where"}>>
+===
+#### detours
+title: Start
+---
+one
+<<detour Side>>
+two
+<<detour {"Side"}>>
+three
+<<detour Jumper>>
+not reached
+===
+title: Side
+---
+side
+<<if visited_count("Side") > 0>>
+<<return>>
+<<endif>>
+side more
+<<detour Deep>>
+===
+title: Deep
+---
+deep
+===
+title: Jumper
+---
+jumper
+<<jump Final>>
+===
+title: Final
+---
+final {visited("Start")} {visited_count("Side")} {visited("Jumper")}
+===
+#### detour_stop
+title: Start
+---
+a
+<<detour B>>
+not
+===
+title: B
+---
+b
+<<stop>>
+===
+#### return_top
+title: Start
+---
+a
+<<return>>
+b
+===
+#### once
+title: Start
+---
+<<once>>
+    first time
+<<endonce>>
+<<once>>
+    again first
+<<else>>
+    later
+<<endonce>>
+<<declare $go = false>>
+<<once if $go>>
+    went
+<<else>>
+    not yet
+<<endonce>>
+<<set $go = true>>
+Line once <<once>>
+Line once if <<once if $go>> #tag
+Line if <<if $go>>
+Line if not <<if not $go>>
+end
+===
+#### line_groups
+title: Start
+---
+<<declare $x = 5>>
+=> Always A
+=> Always B
+=> If one <<if $x > 3>>
+=> If two <<if $x > 3 and $x < 10>>
+    sub line
+    -> sub option
+=> Once <<once>>
+=> Once if <<once if $x == 5>>
+=> Never <<if false>>
+
+=> Only <<if false>>
+after
+=> Mae: with name {$x} #line:lg1
+    <<set $x += 1>>
+===
+#### node_groups
+title: Start
+---
+<<declare $score = 0>>
+<<detour Greeting>>
+<<detour Greeting>>
+<<set $score = 10>>
+<<detour Greeting>>
+<<jump Bye>>
+===
+title: Greeting
+when: always
+---
+Hello
+===
+title: Greeting
+when: $score > 5
+subtitle: high
+---
+High score
+===
+title: Greeting
+when: once
+---
+First meeting
+===
+title: Greeting
+when: once if $score > 5 and $score < 20
+when: $score == 10
+---
+Exactly ten
+===
+title: Bye
+when: $score > 100
+---
+never
+===
+title: After
+when: always
+tracking: always
+---
+{visited("After")} {visited("Greeting")} {visited("Greeting.high")}
+===
+#### node_group_error
+title: A
+when: always
+---
+x
+===
+title: A
+---
+y
+===
+#### node_group_subtitles
+title: A
+when: always
+subtitle: s
+---
+x
+===
+title: A
+when: always
+subtitle: s
+---
+y
+===
+#### duplicate_titles
+title: A
+---
+x
+===
+title: A
+---
+y
+===
+#### tracking
+title: Start
+---
+{visited("Always")} {visited_count("Never")} {visited("Plain")}
+<<detour Always>>
+<<detour Never>>
+<<detour Plain>>
+{visited("Always")} {visited_count("Never")} {visited("Plain")}
+===
+title: Always
+tracking: always
+---
+a
+===
+title: Never
+tracking: never
+---
+b
+===
+title: Plain
+---
+c
+===
+#### shadow
+title: Start
+---
+Same line #line:orig
+Same line #shadow:orig
+Same line #shadow:orig #more
+-> Choice #line:c1
+-> Choice #shadow:c1
+===
+#### shadow_errors
+title: Start
+---
+Same line #line:orig
+Other line #shadow:orig
+Lost #shadow:nothing
+Both #line:x #shadow:orig
+Value {1} #line:v
+Value {1} #shadow:v
+===
+#### duplicate_ids
+title: Start
+---
+One #line:a
+Two #line:a
+Three #line:b #line:c
+===
+#### markup
+title: Start
+---
+Mae: Hello [b]bold[/b] world
+[wave]Hey [shake]you[/wave] there[/shake]
+[a][b][c]deep[/] out
+Pause [pause=500/] here [pause 200 /] bad
+Self [icon name="gold" size=3 big=true ratio=1.5/] closing
+[select value={1} 1=one 2=two/]
+[select value={"b"} a="A %" b="B %"/]
+[plural value={1} one="% apple" other="% apples"/], [plural value={5} one="% apple" other="% apples"/]
+[ordinal value={22} one="%st" two="%nd" few="%rd" other="%th"/]
+[nomarkup]this [b]is[/b] raw[/nomarkup] end
+[character name="Mae"]Mae: [/character]explicit
+\[escaped\] [b]x[/b]
+Mae: 你好 [b]世界[/b] 😀 [i]x[/i]
+[bad
+[b]open
+===
+#### lastline
+title: Start
+---
+Before
+-> a
+    Inner
+    -> b
+Not before
+
+-> c
+<<if true>>
+    In if
+    -> d
+<<else>>
+    In else #x
+    -> e
+<<endif>>
+A
+<<cmd>>
+-> f
+===
+#### indentation
+title: Start
+---
+-> a
+    one
+        deeper text
+    two
+-> b
+	tabbed
+	-> c
+		tab two
+    spaces after tabs
+-> d
+  small
+  -> e
+   smaller
+ odd
+end
+===
+#### indented_lines
+title: Start
+---
+    all
+    lines
+  indented
+-> x
+      far
+    less
+end
+===
+#### file_tags
+#file_tag
+#another
+title: Start
+---
+Hi
+===
+#### type_error_add
+title: Start
+---
+{1 + "a"}
+===
+#### type_error_if
+title: Start
+---
+<<if 1>>
+x
+<<endif>>
+===
+#### type_error_set
+title: Start
+---
+<<declare $a = 1>>
+<<set $a = "text">>
+===
+#### type_error_not
+title: Start
+---
+{not 1} {-"a"} {"a" - "b"} {"a" * 2} {true < false} {"a" < "b"}
+===
+#### type_error_compare
+title: Start
+---
+{1 == "1"}
+===
+#### type_error_and
+title: Start
+---
+{1 and true}
+===
+#### type_error_function
+title: Start
+---
+{min(1)} {min("a", 2)} {floor("a")}
+===
+#### type_error_when
+title: Start
+when: 1
+---
+x
+===
+#### type_error_declare
+title: Start
+---
+<<declare $a = 1 as string>>
+<<declare $b = "x" as number>>
+<<declare $c = 1 as Nothing>>
+===
+#### unknown_type
+title: Start
+---
+{$nobody}
+===
+#### unknown_function
+title: Start
+---
+{foo(1)}
+<<set $a = bar()>>
+<<set $a = 1>>
+===
+#### redeclare
+title: Start
+---
+<<declare $a = 1>>
+<<declare $a = 2>>
+===
+#### declare_after_use
+title: Start
+---
+{$a}
+<<declare $a = 2>>
+===
+#### declare_after_wrong_use
+title: Start
+---
+<<set $a = "x">>
+<<declare $a = 2>>
+===
+#### syntax_unclosed_if
+title: Start
+---
+<<if true>>
+x
+===
+#### syntax_else_twice
+title: Start
+---
+<<if true>>
+x
+<<else>>
+y
+<<else>>
+z
+<<endif>>
+===
+#### syntax_endif_alone
+title: Start
+---
+x
+<<endif>>
+===
+#### syntax_no_end
+title: Start
+---
+x
+#### syntax_no_start
+title: Start
+x
+===
+#### syntax_no_title
+tags: x
+---
+x
+===
+#### syntax_bad_title
+title: One two
+---
+x
+===
+#### syntax_bad_title2
+title: One.two
+---
+x
+===
+#### syntax_two_titles
+title: One
+title: Two
+---
+x
+===
+#### syntax_command_open
+title: Start
+---
+<<walk
+x
+===
+#### syntax_command_empty
+title: Start
+---
+<<>>
+===
+#### syntax_expression
+title: Start
+---
+{1 +}
+===
+#### syntax_expression_open
+title: Start
+---
+a {1
+b
+===
+#### syntax_expression_empty
+title: Start
+---
+a {} b
+===
+#### syntax_set
+title: Start
+---
+<<set $a 5>>
+===
+#### syntax_set_name
+title: Start
+---
+<<set a = 5>>
+===
+#### syntax_once_open
+title: Start
+---
+<<once>>
+x
+===
+#### syntax_line_command
+title: Start
+---
+Text <<cmd>>
+===
+#### syntax_tag_empty
+title: Start
+---
+Text #
+===
+#### syntax_close_only
+title: Start
+---
+set $a = 5
+jump Start
+detour Start
+declare $x = 1
+<jump Start>
+jump Start>>
+<<cmd>> trailing text
+<<cmd>>>
+<<<cmd>>
+===
+#### syntax_double_brace
+title: Start
+---
+a } b
+===
+#### unused
+title: Start
+---
+<<declare $unused = 1>>
+x
+===
+#### subtitle_bad
+title: Start
+subtitle: a b
+---
+x
+===
+#### parens
+title: Start
+---
+{((((1))))} {(1)+(2)*((3)-(4))} {not(true)} {-(-(1))}
+<<if (1==1)and(2==2)>>
+ok
+<<endif>>
+===
+#### keywords_as_names
+title: Start
+---
+<<declare $is_ok = true>>
+<<declare $to = 1>>
+<<declare $and = 2>>
+<<declare $if = 3>>
+{$is_ok} {$to} {$and} {$if} {$to + $and}
+===
+#### strings
+title: Start
+---
+{"a \" b"} {"back \\ slash"} {"{x}"} {""} {"a#b"} {"a//b"} {"<<x>>"}
+<<declare $q = "say \"hi\"">>
+{$q}
+===
+#### crlf
+title: Start
+---
+a
+-> b
+    c
+===
+#### only_comment
+// nothing here
+#### nothing
+#### no_nodes
+just text
+#### return_values
+title: Start
+---
+<<declare $v = 0>>
+<<set $v = visited_count("Start") + 1>>
+{$v}
+<<if visited("Start") and $v > 1>>
+again
+<<endif>>
+===
+#### header_spaces
+title: Start
+a: with spaces at the end   
+b:nothing before
+c:
+d: two  spaces inside
+mood:   many before
+---
+x
+===
+#### header_slash
+title: Start
+link: a/b
+---
+x
+===
+#### header_web
+title: Start
+link: http://example.com
+---
+x
+===
+#### big_numbers
+title: Start
+---
+{999999999} {1000000000} {99999.9} {123456.7} {0.0001234} {0.00012345678} {1.0E3} {33554432 + 1} {0.3333333333} {9999999.5} {1234567.8}
+===
+#### big_numbers_two
+title: Start
+---
+{999999999} {1000000000} {99999.9} {123456.7} {0.0001234} {0.00012345678} {33554432 + 1} {0.3333333333} {9999999.5} {1234567.8} {1/7} {100/7} {1000000/7} {2/3*100}
+{round(2.5)} {round(3.5)} {round(-2.5)} {floor(-1.5)} {ceil(-1.5)} {inc(1.5)} {inc(2)} {dec(1.5)} {dec(2)} {decimal(1.25)} {int(-3.7)} {round_places(1.2345, 2)} {round_places(2.5, 0)}
+{min(1, 2)} {max(1, 2)} {string(true)} {number("12.5")} {number(true)} {bool(1)} {bool("true")} {bool(0)} {format("{0} gold", 5)} {format("[{0,5}|{0,-5}]", 12)} {format_invariant(1.5)}
+===
+#### unknown_plus
+title: Start
+---
+{$x + $y}
+===
+#### unknown_plus_known
+title: Start
+---
+{$x + $y + "a"}
+===
+#### unknown_compare
+title: Start
+---
+{$x == $y}
+===
+#### unknown_minus
+title: Start
+---
+{$x - $y} {$x}
+===
+#### known_later
+title: Start
+---
+{$x} {$y}
+<<set $x to $y>>
+<<set $y to "a">>
+===
+#### text_less
+title: Start
+---
+{"a" < "b"}
+===
+#### bool_plus
+title: Start
+---
+{true + false}
+===
+#### set_plus_text
+title: Start
+---
+<<declare $t = "a">>
+<<set $t += "b">>
+<<declare $n = 1>>
+<<set $n += 2>>
+<<set $n *= 5>>
+<<set $n -= 1>>
+<<set $n /= 4>>
+<<set $n %= 2>>
+{$t} {$n}
+===
+#### detours
+title: Start
+---
+one
+<<detour Side>>
+two
+<<jump Last>>
+never
+===
+title: Side
+---
+side
+<<if visited_count("Start") > 1>>
+<<return>>
+<<endif>>
+<<detour Deep>>
+side again
+===
+title: Deep
+---
+deep
+-> back
+    <<return>>
+-> out
+    <<jump Last>>
+deep end
+===
+title: Last
+---
+last {visited("Side")} {visited("Deep")}
+===
+#### once_both
+title: Start
+---
+<<once if $go>>
+first
+<<else>>
+other
+<<endonce>>
+<<set $go = true>>
+<<once>>
+only once
+<<endonce>>
+-> pick <<once>>
+    picked
+-> always <<if $go>>
+    fine
+<<declare $go = false>>
+Line <<once>>
+Line two <<once if $go>>
+===
+#### smart_chain
+title: Start
+---
+<<declare $base = 2>>
+<<declare $twice = $base * 2>>
+<<declare $four = $twice + $twice>>
+<<declare $big = $four > 10 or not ($base == 2)>>
+{$twice} {$four} {$big}
+<<set $base += 3>>
+{$twice} {$four} {$big}
+===
+#### markup_more
+title: Start
+---
+Mae: [select value={"she"} she="her" he="his" /] hat
+[plural value={1} one="% apple" other="% apples" /] and [plural value={3} one="% apple" other="% apples" /]
+[ordinal value={1} one="%st" two="%nd" few="%rd" other="%th" /] [ordinal value={22} one="%st" two="%nd" few="%rd" other="%th" /] [ordinal value={13} one="%st" two="%nd" few="%rd" other="%th" /]
+[a]one [b]two[/a] three[/b] four
+[a][b][c]x[/a]y[/b]z[/c]
+A [pause/] B [pause /] C [pause trimwhitespace=false/] D
+[nomarkup]a [b] c[/nomarkup] d
+[wave size=2 speed=1.5 on=true name=plain other="with \"quotes\""]x[/wave]
+[x=5]short[/x] [x="a b"]long[/x]
+\[not a marker\] a\: b
+Mae\: no name: yes
+[a]all [b]closed[/]
+===
+#### groups_deep
+title: Start
+---
+=> one <<if $a and $b>>
+=> two <<if $a>>
+    inside two
+=> three
+=> four <<once>>
+=> five <<once if $a or $b and $c>>
+<<set $a = !$a>>
+<<detour G>>
+<<declare $a = false>>
+<<declare $b = true>>
+<<declare $c = true>>
+===
+title: G
+when: $a
+---
+G a
+===
+title: G
+when: $a and $b
+when: once
+---
+G a b once
+===
+title: G
+subtitle: named
+when: always
+---
+G always
+===
+#### jump_expression
+title: Start
+---
+<<set $n = "Two">>
+<<jump {$n}>>
+===
+title: Two
+---
+two
+<<detour {"Th" + "ree"}>>
+back
+===
+title: Three
+---
+three
+===
+#### jump_nowhere
+title: Start
+---
+a
+<<jump {"Nobody"}>>
+===
+#### nested_options
+title: Start
+---
+Q
+-> a
+    A
+    -> aa
+        AA
+    -> ab
+        AB
+    end a
+-> b <<if false>>
+    B
+-> c #tagged
+    C
+    <<if true>>
+        deep
+        -> x
+        -> y
+            Y
+    <<endif>>
+after
+===
+#### comments_everywhere
+// before
+title: Start // title comment
+// between
+---
+line // comment
+// only comment
+-> option // c
+    <<wait 1>> // c
+<<set $a = 1>> // c
+{$a} // "{$b}"
+http:\/\/x
+===
+#### commands_quotes
+title: Start
+---
+<<say "a b" {1 + 1} c\{d>>
+<<  spaced   out  >>
+<<a{1}b{"x"}c>>
+===
+#### stop_inside
+title: Start
+---
+<<detour Other>>
+never
+===
+title: Other
+---
+x
+<<stop>>
+never
+===
+#### unused_and_double
+title: Start
+---
+<<declare $unused = 1>>
+<<declare $twice = 1>>
+<<declare $twice = 2>>
+===
+#### wrong_types
+title: Start
+---
+<<declare $n = 1>>
+<<set $n = "a">>
+===
+#### wrong_condition
+title: Start
+---
+<<if 1>>
+x
+<<endif>>
+===
+#### wrong_operand
+title: Start
+---
+{1 + "a"}
+===
+#### wrong_not
+title: Start
+---
+{not 1}
+===
+#### wrong_argument
+title: Start
+---
+{shout(1)} {round("a")}
+===
+#### languages
+title: Start
+---
+Привет, мир! {"да"}
+日本語：こんにちは
+<<set $имя = "Ü">>
+{$имя}ß é
+===

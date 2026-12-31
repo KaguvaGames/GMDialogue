@@ -1,0 +1,25 @@
+title: Start
+---
+Mae: Hello! This is a line. It has a speaker, before the colon.
+Mae: And these are options:
+-> What is a node?
+    Mae: A piece of the story with a title. This one is called Start.
+-> Where do I go from here?
+    Mae: To another node.
+    <<jump Garden>>
+-> Can options have options?
+    Mae: Yes, as deep as you like.
+    -> Really?
+        Mae: Really.
+    -> I believe you
+Mae: Every option comes back to this place, unless it jumps away.
+<<jump Start>>
+===
+title: Garden
+---
+Mae: Now we are in the node Garden.
+-> Back to Start
+    <<jump Start>>
+-> Stop here
+    Mae: Then this is the end.
+===

@@ -1,0 +1,10 @@
+title: Start
+---
+<<declare $fish = 0>>
+<<set $fish += 1>>
+Mae: I caught [plural value={$fish} one="% fish" other="% fish" /]! #line:fish
+-> Catch one more #line:more
+-> Let four of them jump in <<if $fish < 20>> #line:four
+    <<set $fish += 3>>
+<<jump Start>>
+===

@@ -1,0 +1,4 @@
+id,text
+line:fish,"Mae: Ich habe [plural value={0} one=""% Fisch"" other=""% Fische"" /] gefangen!"
+line:more,Noch einen fangen
+line:four,Vier springen lassen

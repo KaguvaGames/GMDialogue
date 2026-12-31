@@ -1,0 +1,216 @@
+en	Mae: Hello there
+>Mae: Hello there	character 0 5 name=SMae
+en	Mae Borowski: Hello: again
+>Mae Borowski: Hello: again	character 0 14 name=SMae\sBorowski
+en	 Mae : spaced
+> Mae : spaced	character 0 7 name=S\sMae\s
+en	: nobody
+>: nobody	character 0 2 name=S
+en	Mae\: escaped
+>Mae: escaped
+en	"Mae": quoted
+>"Mae": quoted	character 0 7 name=S"Mae"
+en	Two words[b]: x[/b]
+>Two words: x	character 0 11 name=STwo\swords[b] _internalIncrementingProperty=I2	b 9 3 _internalIncrementingProperty=I1
+en	[b]Mae: x[/b]
+>Mae: x	character 0 5 name=S[b]Mae _internalIncrementingProperty=I2	b 0 6 _internalIncrementingProperty=I1
+en	[character name="Mae"]Mae: [/character]x
+>Mae: x	character 0 5 name=SMae
+en	[character name=Mae/]x
+>x	character 0 0 name=SMae trimwhitespace=BTrue
+en	x [character name=Mae/] y: z
+>x y: z	character 0 5 name=Sx\s[character\sname=Mae/]\sy	character 2 0 name=SMae trimwhitespace=BTrue
+en	A\\b: c
+>A\\\\b: c	character 0 6 name=SAb
+en	[a]x
+>!parsing finished with unclosed attributes still on the stack: [a]	[a]x
+en	x[/a]
+>!Asked to close "a", but we don't have an open marker for it.	x[/a]
+en	[a]x[/b]
+>!parsing finished with unclosed attributes still on the stack: [a]	[a]x[/b]
+en	[a][b]x[/a]
+>!parsing finished with unclosed attributes still on the stack: [b], [a]	[a][b]x[/a]
+en	[a]x[/a][/a]
+>!Asked to close "a", but we don't have an open marker for it.	[a]x[/a][/a]
+en	[a]x[/a][/]
+>x	a 0 1
+en	[a][b]x[/]y
+>xy	a 0 1	b 0 1
+en	[/]
+>
+en	[]
+>!Error parsing markup, detected invalid token CloseMarker, following an open marker.	[]
+en	[ ]
+>!Error parsing markup, detected invalid token CloseMarker, following an open marker.	[ ]
+en	[a b]x[/a]
+>!Expected to find a property and it's value, but instead found "b ] x".	[a b]x[/a]
+en	[a b=]x[/a]
+>!parsing finished with unclosed attributes still on the stack: [a]	[a b=]x[/a]
+en	[a b=1 b=2]x[/a]
+>X ArgumentException
+en	[a=1]x[/a]
+>x	a 0 1 a=I1
+en	[a=1 b=2 c="x y"]x[/a]
+>x	a 0 1 a=I1 b=I2 c=Sx\sy
+en	[a b=1.5]x[/a]
+>x	a 0 1 b=F1.5
+en	[a b=-1]x[/a]
+>x	a 0 1 b=I-1
+en	[a b=-]x[/a]
+>!Expected to find a property and it's value, but instead found "b = -".	[a b=-]x[/a]
+en	[a b=1.2.3]x[/a]
+>!Expected to find a property and it's value, but instead found "b = 1.2.3".	[a b=1.2.3]x[/a]
+en	[a b=true]x[/a]
+>x	a 0 1 b=BTrue
+en	[a b=False]x[/a]
+>x	a 0 1 b=BFalse
+en	[a b=TRUE]x[/a]
+>x	a 0 1 b=STRUE
+en	[a b={c}]x[/a]
+>x	a 0 1 b=Sc
+en	[a b={c]x[/a]
+>!Expected to find a property and it's value, but instead found "b = {c]x[/a]".|parsing finished with unclosed attributes still on the stack: [a]	[a b={c]x[/a]
+en	[a b="c]x[/a]
+>!Expected to find a property and it's value, but instead found "b = "".|Expected to find a property and it's value, but instead found "c ] x".	[a b="c]x[/a]
+en	[a b="c\"d"]x[/a]
+>x	a 0 1 b=Sc"d
+en	[a b="c\\"]x[/a]
+>x	a 0 1 b=Sc
+en	[a b=c-d]x[/a]
+>d]x	a 0 3 b=Sc
+en	[a b=c_d]x[/a]
+>d]x	a 0 3 b=Sc
+en	[a_b|c]x[/a_b|c]
+>x	a_b|c 0 1
+en	[a.b]x[/a.b]
+>!Error parsing markup, invalid name: "a"|Error parsing markup, detected invalid token Identifier, following a close.|Encountered an unexpected closing slash|Expected to find a property and it's value, but instead found "a . b]".	[a.b]x[/a.b]
+en	[1a]x[/1a]
+>x	1a 0 1
+en	[a/]x
+>x	a 0 0 trimwhitespace=BTrue
+en	[a/] x
+>x	a 0 0 trimwhitespace=BTrue
+en	[a /]  x
+> x	a 0 0 trimwhitespace=BTrue
+en	[a trimwhitespace=false/] x
+> x	a 0 0 trimwhitespace=BFalse
+en	[a trimwhitespace=true]x[/a] y
+>xy	a 0 1 trimwhitespace=BTrue
+en	x [a/] y
+>x y	a 2 0 trimwhitespace=BTrue
+en	[a][b/][/a] x
+> x	a 0 0	b 0 0 trimwhitespace=BTrue
+en	[/a/]
+>!Error parsing markup, detected invalid token Identifier, following a close.|Encountered an unexpected closing slash|Expected to find a property and it's value, but instead found "a / ]".	[/a/]
+en	[a//]
+>!Encountered an unexpected closing slash	[a//]
+en	[a/b]x
+>!Encountered an unexpected closing slash|Expected to find a property and it's value, but instead found "b ] x".|parsing finished with unclosed attributes still on the stack: [a]	[a/b]x
+en	\[a\]
+>[a]
+en	\[a]
+>[a]
+en	[a]\[b\][/a]
+>[b]	a 0 3
+en	[a]x\[y[/a]
+>x[y	a 0 3
+en	a \\[b]c[/b]
+>!Asked to close "b", but we don't have an open marker for it.	a \\\\[b]c[/b]
+en	[nomarkup][b]x[/b][/nomarkup]y
+>[b]x[/b]y	nomarkup 0 8
+en	[nomarkup]x
+>!we entered nomarkup mode but didn't find an exit token	[nomarkup]x
+en	[nomarkup]a[nomarkup]b[/nomarkup]c
+>a[nomarkup]bc	nomarkup 0 12
+en	[b][nomarkup][c][/nomarkup][/b]
+>[c]	b 0 3	nomarkup 0 3
+en	[select value=a a=1 b=2 /]
+>1
+en	[select value=c a=1 b=2 /]
+>!no replacement value for c was found	[select value=c a=1 b=2 /]
+en	[select value=a a="% is %" /]
+>a is a
+en	[select value=a a="\%" /]
+>a
+en	[select value=A a=1 /]
+>1
+en	[select value=1 1=x /]
+>x
+en	[select a=1 /]
+>!no 'value' property was found on the marker, select requires this to exist.	[select a=1 /]
+en	[select value=a a=1]x[/select]
+>!'select' markup only works on self-closing tags.	[select value=a a=1]x[/select]
+en	[select value=true true=yes false=no /]
+>yes
+en	[plural value=1 one=a other=b/]
+>a
+en	[plural value=x one=a other=b/]
+>!Asked to pluralise 'x' but this is a type that does not support pluralisation.	[plural value=x one=a other=b/]
+en	[plural value="1" one=a other=b/]
+>!Asked to pluralise '1' but this is a type that does not support pluralisation.	[plural value="1" one=a other=b/]
+en	[plural value=1.5 one="% a" other="% b"/]
+>1.5 b
+en	[plural value=2 one=a other=b/] x
+>b x
+en	[ordinal value=3 few="%rd" other="%th"/]
+>3rd
+en	[b][plural value=2 one="a" other="% bs"/][/b] and [i]x[/i]
+>2 bs and x	b 0 4	i 9 1
+en	[a]1[b]2[c]3[/b]4[/a]5[/c]
+>12345	a 0 4 _internalIncrementingProperty=I3	b 1 2 _internalIncrementingProperty=I2	c 2 3 _internalIncrementingProperty=I1
+en	[a]1[b]2[/a][/b]3
+>123	a 0 2 _internalIncrementingProperty=I1	b 1 1
+en	[a x=1]1[b]2[/a]3[/b]
+>123	a 0 2 x=I1 _internalIncrementingProperty=I2	b 1 2 _internalIncrementingProperty=I1
+en	[a][a]x[/a][/a]
+>x	a 0 1	a 0 1
+en	[a]x[/a][a]y[/a]
+>xy	a 0 1	a 1 1
+en	[a]é[b]ñ日本[/b][/a]
+>éñ日本	a 0 4	b 1 3
+en	[é]x[/é]
+>x	é 0 1
+en	[a]	tab[/a]
+>\ttab	a 0 4
+en	[a b = 1]x[/a]
+>x	a 0 1 b=I1
+en	[ a ]x[ /a ]
+>x	a 0 1
+en	[a]x[ / a]
+>x	a 0 1
+en	[a\nb=1]x[/a]
+>x	a 0 1 b=I1
+en	x\ny
+>x\ny
+en	%
+>%
+en	[wave]Hello [shake]you [/wave]there[/shake] end
+>Hello you there end	wave 0 10 _internalIncrementingProperty=I2	shake 6 9 _internalIncrementingProperty=I1
+en	[a]x[/a]:
+>x:	character 0 2 name=S[a]x[/a]	a 0 1
+en	a]b
+>a]b
+en	a\
+>a\\
+en	\
+>\\
+en	[
+>!Error parsing markup, detected invalid token End, following an open marker.	[
+en	[a
+>!parsing finished with unclosed attributes still on the stack: [a]	[a
+en	[a b
+>!Expected to find a property and it's value, but instead found "b  ".|parsing finished with unclosed attributes still on the stack: [a]	[a b
+en	[a b=
+>!Expected to find a property and it's value, but instead found "b = ".|parsing finished with unclosed attributes still on the stack: [a]	[a b=
+en	[a b="
+>!Expected to find a property and it's value, but instead found "b = "".|parsing finished with unclosed attributes still on the stack: [a]	[a b="
+en	[a b=1
+>!parsing finished with unclosed attributes still on the stack: [a]	[a b=1
+en	[/
+>!Error parsing markup, detected invalid token End, following a close.|Encountered an unexpected closing slash	[/
+en	[/a
+>!Error parsing markup, detected invalid token Identifier, following a close.|Encountered an unexpected closing slash|Expected to find a property and it's value, but instead found "a  ".	[/a
+en	Mae: [b]bold[/b] and [i size=2]it[/i][pause/] done
+>Mae: bold and itdone	character 0 5 name=SMae	b 5 4	i 14 2 size=I2	pause 16 0 trimwhitespace=BTrue
+en	Mae said "hi": ok
+>Mae said "hi": ok	character 0 15 name=SMae\ssaid\s"hi"

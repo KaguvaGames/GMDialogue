@@ -1,0 +1,93 @@
+// The showcase: a tea stall on a mountain. The commands in << >> move the camera, pour the tea and change the sky
+title: Start
+---
+<<declare $cups = 0>>
+<<declare $coins = 2>>
+<<shot wide>>
+Bruno: You climbed all the way up here, [wave]in the snow[/wave]?
+<<shot guest>>
+<<mood Pip 0.6>>
+Pip: The sign said: the last tea before the stars.
+<<shot keeper>>
+<<mood Bruno 0.7>>
+Bruno: Then you are in the right place. Every pot of mine [b]does[/b] something.
+<<jump Order>>
+===
+title: Order
+---
+<<if $cups > 0>>
+    <<shot keeper>>
+    <<mood Bruno 0.6>>
+    => Bruno: Another one? Your ears are already [shake]steaming[/shake].
+    => Bruno: The night is long, and so is my menu.
+<<endif>>
+<<shot wide>>
+Bruno: Which one will it be?
+-> Aurora tea <<if not visited("Aurora")>>
+    <<jump Aurora>>
+-> Ember tea <<if not visited("Ember")>>
+    <<jump Ember>>
+-> Hush tea <<if not visited("Hush")>>
+    <<jump Hush>>
+-> No more tea, thank you <<if $cups > 0>>
+    <<jump Pay>>
+===
+title: Aurora
+---
+<<pour 0.16 0.80 0.56>>
+<<shot sky>>
+<<sky 1>>
+<<set $cups += 1>>
+Bruno: One sip, and the sky [wave]remembers its colours[/wave].
+<<shot guest>>
+<<mood Pip 1>>
+Pip: It is... [pause/]it is [big]dancing[/big]!
+<<jump Order>>
+===
+title: Ember
+---
+<<pour 0.95 0.30 0.06>>
+<<shot wide>>
+<<lamps 2>>
+<<fireflies 1>>
+<<set $cups += 1>>
+Bruno: Made from the last coals of summer. Even the fireflies wake up for it.
+<<shot guest>>
+<<mood Pip 1>>
+Pip: My paws are warm. My [shake]tail[/shake] is warm!
+<<jump Order>>
+===
+title: Hush
+---
+<<pour 0.55 0.62 0.95>>
+<<shot wide>>
+<<snow 0>>
+<<set $cups += 1>>
+Bruno: Listen.[pause/] Even the snow stops to hear it.
+<<shot guest>>
+<<mood Pip 0.2>>
+Pip: I can hear my own whiskers.
+<<jump Order>>
+===
+title: Pay
+---
+<<shot keeper>>
+Bruno: That makes [plural value={$cups} one="% coin" other="% coins" /].
+<<shot wide>>
+-> Pay [plural value={$cups} one="% coin" other="% coins" /] <<if $coins >= $cups>>
+    <<coins {$cups}>>
+    <<set $coins -= $cups>>
+    <<mood Bruno 0.8>>
+    Bruno: Thank you. Mind the third step on the way down, it bites.
+-> Pay with a story
+    <<shot guest>>
+    <<mood Pip 0.8>>
+    Pip: Once, a fox climbed a mountain for a cup of tea...
+    <<shot keeper>>
+    <<mood Bruno 1>>
+    Bruno: I like how it begins. The tea is on the house.
+<<if $cups == 3>>
+    <<shot sky>>
+    Bruno: All three in one night! Nobody has done that since [i]the moon[/i] was here.
+<<endif>>
+===

@@ -1,0 +1,18 @@
+id,text,file,node,lineNumber
+line:l1,"{0}: I have {1} gold, ""quotes"", a comma",all.yarn,Start,15
+line:43c70091,"Another line, {0}",all.yarn,Start,16
+line:l2,Take more,all.yarn,Start,17
+line:6fa60e7f,Look,all.yarn,Start,20
+line:cc336ae1,A rat,all.yarn,Start,21
+line:5a036d96,A cat,all.yarn,Start,22
+line:e052640f,Nothing,all.yarn,Start,23
+line:76626378,Leave,all.yarn,Start,24
+line:e77fdce8,Rich!,all.yarn,Start,27
+line:714fdb9f,Light,all.yarn,Start,29
+line:cccf9f1b,Dark,all.yarn,Start,31
+line:5aff986c,once,all.yarn,Start,35
+line:e0ae91f5,again,all.yarn,Start,37
+line:db0bc744,side,all.yarn,Side,43
+line:117ed47c,g1,all.yarn,Group,49
+line:874ed30b,g2 -5 {0} {1},all.yarn,Group,56
+line:118f88fe,end,all.yarn,End,61
