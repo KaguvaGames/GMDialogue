@@ -1,6 +1,11 @@
 dt = min(delta_time / 1000000, 0.1);
 if (film >= 0) dt = 1 / 22;      // the film has 30 pictures a second and goes a little faster than the game
+if (reel != undefined) dt = 1 / 60;
 clock += dt;
+if (reel != undefined) {
+	for (var i = 0; i < array_length(reel_pages); i++) reel_pages[i].step(dt);
+	exit;
+}
 
 // the picture always has the size of the window
 var _w = window_get_width(), _h = window_get_height();

@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_bridge_glow",
+  "name":"sh_bridge_glow",
+  "parent":{"name":"Shaders","path":"folders/Demo/Shaders.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

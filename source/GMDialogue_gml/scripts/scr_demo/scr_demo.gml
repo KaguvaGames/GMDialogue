@@ -64,8 +64,9 @@ function demo_button(_left, _top, _width, _height, _text, _size, _chosen = undef
 	return _enabled;
 }
 
+/// _paper: is it dark on light? Then the colours are darker too
 /// Draws the words of a line, the first _shown letters of them, with the effects of its markup. Returns the height
-function demo_rich(_line, _left, _top, _width, _size, _shown, _colour = c_white) {
+function demo_rich(_line, _left, _top, _width, _size, _shown, _colour = c_white, _paper = false) {
 	var _skip = max(0, string_pos(_line.words, _line.text) - 1), _all = string_length(_line.words), _x = 0, _y = 0, _row = _size * 1.32, i, j, k, _c, _w, _s, _at, _col, _dx, _dy, _word, _big;
 	draw_set_halign(fa_left);
 	draw_set_valign(fa_top);
@@ -81,7 +82,7 @@ function demo_rich(_line, _left, _top, _width, _size, _shown, _colour = c_white)
 		}
 		for (k = i; k <= j; k++) {
 			_c = string_char_at(_line.words, k);
-			_at = dialogue_attributes_at(_line, k - 1 + _skip);
+			_at = dialogue_attributes_at(_line, k + _skip);
 			_s = _size / 44;
 			_col = _colour;
 			_dx = 0;
@@ -93,8 +94,8 @@ function demo_rich(_line, _left, _top, _width, _size, _shown, _colour = c_white)
 					_dx += random_range(-1, 1) * _size * 0.045;
 					_dy += random_range(-1, 1) * _size * 0.045;
 				break;
-				case "b": _col = #ffd479; break;
-				case "i": _col = #a9d8ff; break;
+				case "b": _col = _paper ? #c4531a : #ffd479; break;
+				case "i": _col = _paper ? #2f6fa8 : #a9d8ff; break;
 				case "big": _big = 0.35; break;
 				case "colour": _col = demo_colour(dialogue_property(_at[a], "value", "#ffffff")); break;
 			}

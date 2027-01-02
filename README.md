@@ -55,9 +55,11 @@ if (now.type == DIALOGUE_OPTIONS && dialogue_choose(story, 0)) now = dialogue_ne
 
 ## The demo
 
-Open `source/GMDialogue_gml/GMDialogue.yyp` and run it. The menu has the showcase (*The tea stall*) and one small page for each part: lines and options beside their source, variables, commands, text effects, languages, node groups, saving, and what a wrong story says. Mouse, finger, or arrows and Space. It fits a phone held upright too.
+Open `source/GMDialogue_gml/GMDialogue.yyp` and run it. The menu has the showcase (*The tea stall*), a small game scene (*The troll bridge*: one choice, three endings, and a morning that remembers) and one small page for each part: lines and options beside their source, variables, commands, text effects, languages, node groups, saving, and what a wrong story says. Mouse, finger, or arrows and Space. It fits a phone held upright too.
 
-The 3D scene of the showcase is one shader, `sh_stall`. It is part of the demo, not of GMDialogue, and it needs a graphics card or a recent phone.
+The 3D scene of the showcase is one shader, `sh_stall`, and that of the bridge is made of small models (`scr_demo_stage`, `sh_bridge`). They are part of the demo, not of GMDialogue. The showcase needs a graphics card or a recent phone.
+
+Start it with the environment variable `GMDIALOGUE_SHOW` set to `joke`, `coin`, `run`, `two`, `aurora`, `ember` or `hush`, and it writes that scene as raw pictures (1920x1080, 60 for each second) to the folder `gmdialogue_clip` of the save folder.
 
 ## Tested
 
@@ -72,13 +74,13 @@ A small program ([tools/reference](tools/reference/README.md)) uses Yarn Spinner
 
 | Platform | Passed | Failed |
 |---|---|---|
-| Windows | 20,179 | 0 |
-| macOS (Apple M1) | 20,179 | 0 |
-| Linux (Ubuntu, in a virtual machine) | 20,179 | 0 |
-| HTML5 (Edge, no window) | 20,174 | 0 |
+| Windows, 2027-01-02 | 20,189 | 0 |
+| macOS (Apple M1), 2027-01-02 | 20,189 | 0 |
+| Linux (Ubuntu, in a virtual machine), 2027-01-02 | 20,189 | 0 |
+| HTML5 (Edge, no window), 2027-01-02 | 20,184 | 0 |
 | Android 15 (emulator, 64-bit ARM) | 20,179 | 0 |
 | iOS (simulator) | 20,179 | 0 |
-| A real iPhone 13 | 20,179 | 0 |
+| A real iPhone 13, 2027-01-02 | 20,189 | 0 |
 | A real Pixel 9 | 20,179 | 0 |
 
 ## Never tried
@@ -98,7 +100,8 @@ A story of 185 KB with 4000 lines, each with a name, a marker and a number to pu
 | Load a small story, from text / compiled | 6 / 4 ms | 3 / 2 ms | 8 / 7 ms | 3 / 2 ms | 4 / 2 ms |
 | Save | 0.03 ms | 0.01 ms | 0.03 ms | 0.01 ms | 0.02 ms |
 
-The 3D scene of the demo is the slow part: 17 frames a second in a browser on a busy laptop, where the rest of the demo keeps 60.
+The demo's 3D scenes are the slow part. In Edge on an Intel HD Graphics 630, the troll bridge keeps 60 frames a second and the tea stall 21.
+In browsers the bridge's shadow picture has half the width and height, for weak graphics cards.
 
 Load a long story once, on a loading screen, and keep it. A compiled `.yarnc` file loads faster.
 

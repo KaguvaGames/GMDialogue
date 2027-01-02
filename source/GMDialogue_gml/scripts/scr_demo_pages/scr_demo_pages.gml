@@ -3,6 +3,7 @@
 function demo_pages() {
 	return [
 		{ name: "The tea stall", about: "The showcase: a story that directs a 3D scene", make: function() { return new DemoTea(); } },
+		{ name: "The troll bridge", about: "A small game scene: one choice, three endings, and the next morning", make: function() { return new DemoBridge(); } },
 		{ name: "Lines and options", about: "The first steps: nodes, speakers, choices", make: function() { return new DemoFirst(); } },
 		{ name: "Variables", about: "Conditions, sums, and values that the game reads and changes", make: function() { return new DemoShop(); } },
 		{ name: "Commands", about: "The story moves a robot, and calls functions of the game", make: function() {

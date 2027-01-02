@@ -1,4 +1,11 @@
 // The tea stall of the showcase: everything in the picture is worked out here, there are no models or pictures.
+#ifdef GL_ES
+precision highp float; // phones start with half precision, which ends at 65504
+#endif
+// phones and browsers take the cheaper way. Windows defines GL_ES too, so it is left out by name
+#if defined(GL_ES) && !defined(_YY_HLSL11_)
+#define PHONE
+#endif
 varying vec2 v_uv;
 uniform vec2 u_size;      // of the picture
 uniform vec4 u_clock;     // time, snow's own clock, eyes of the keeper, eyes of the guest (1 open)
@@ -70,6 +77,10 @@ vec2 keeper(vec3 p) {
 	vec3 hold = u_pot.xyz - vec3(-0.25, 0.0, -0.95) + vec3(-0.02, 0.27, -0.10);
 	hold.z -= lean * 0.3;
 	vec3 elbow = mix(vec3(-0.50, 1.45, 0.05), hold, 0.5) + vec3(-0.17, -0.12, 0.0);
+#ifdef PHONE
+	if (p.y > 1.95) r.x = min(r.x, p.y - 1.70);
+	else {
+#endif
 	float arm = min(stick(p, vec3(-0.44, 1.52, 0.02), elbow, 0.155), stick(p, elbow, hold, 0.135));
 	arm = min(arm, length(p - hold) - 0.155);
 	arm = min(arm, min(stick(p, vec3(0.44, 1.50, 0.02), vec3(0.66, 1.22, 0.25), 0.155), stick(p, vec3(0.66, 1.22, 0.25), vec3(0.42, 1.17, 0.68), 0.13)));
@@ -77,8 +88,16 @@ vec2 keeper(vec3 p) {
 	r.x = melt(r.x, arm, 0.10);
 	float apron = max(egg(p - vec3(0.0, 1.06, 0.03), vec3(0.62, 0.70, 0.52)), max(p.y - 1.42, 0.06 - p.z));
 	r = near2(r, vec2(apron, 15.0));
+#ifdef PHONE
+	}
+#endif
 	// head
 	vec3 h = p - vec3(0.0, 2.02, 0.10);
+#ifdef PHONE
+	float near = length(h) - 0.66;
+	if (near > 0.22) r = near2(r, vec2(near, 10.0));
+	else {
+#endif
 	h.xz = turn(h.xz, u_keeper.z);
 	h.yz = turn(h.yz, -0.10 * u_keeper.w - 0.05 * u_keeper.x);
 	float head = egg(h, vec3(0.47, 0.42, 0.42));
@@ -97,6 +116,9 @@ vec2 keeper(vec3 p) {
 	vec3 b = vec3(abs(h.x) - 0.175, h.y - 0.185 - 0.03 * max(u_keeper.x, 0.0), h.z - 0.37);
 	b.xy = turn(b.xy, 0.15 + 0.45 * min(u_keeper.x, 0.0) * -1.0 - 0.35 * max(u_keeper.x, 0.0));
 	r = near2(r, vec2(box3(b, vec3(0.075, 0.017, 0.03), 0.015), 22.0));
+#ifdef PHONE
+	}
+#endif
 	// scarf
 	vec3 s = p - vec3(0.0, 1.66, 0.06);
 	s.y += 0.10 * s.z;
@@ -119,6 +141,11 @@ vec2 guest(vec3 p) {
 	t.yz = turn(t.yz, 0.7);
 	r = near2(r, vec2(egg(t, vec3(0.13, 0.13, 0.40)), t.z < -0.20 ? 17.0 : 16.0));
 	vec3 h = p - vec3(0.0, 1.52, 0.04);
+#ifdef PHONE
+	float near = length(h) - 0.50;
+	if (near > 0.2) r = near2(r, vec2(near, 16.0));
+	else {
+#endif
 	h.xz = turn(h.xz, u_guest.z);
 	h.yz = turn(h.yz, u_guest.w);
 	float head = egg(h, vec3(0.285, 0.255, 0.255));
@@ -137,6 +164,9 @@ vec2 guest(vec3 p) {
 	b.xy = turn(b.xy, 0.25 - 0.45 * min(u_guest.x, 0.0) - 0.35 * max(u_guest.x, 0.0));
 	r = near2(r, vec2(box3(b, vec3(0.042, 0.010, 0.02), 0.009), 22.0));
 	r = near2(r, vec2(egg(h - vec3(0.0, -0.150, 0.31), vec3(0.045, 0.008 + 0.035 * u_guest.y, 0.06)), 21.0));
+#ifdef PHONE
+	}
+#endif
 	vec3 s = p - vec3(0.0, 1.27, 0.02);
 	r = near2(r, vec2(length(vec2(length(s.xz) - 0.185, s.y * 0.9)) - 0.068, 20.0));
 	return r;
@@ -147,6 +177,10 @@ vec2 stall(vec3 p) {
 	r = near2(r, vec2(box3(p - vec3(0.0, 1.06, 0.04), vec3(1.88, 0.045, 0.44), 0.02), 3.0));
 	vec3 q = vec3(abs(p.x), p.y, p.z);
 	r = near2(r, vec2(min(box3(q - vec3(1.80, 1.45, 0.05), vec3(0.065, 1.45, 0.065), 0.015), box3(q - vec3(1.80, 1.35, -1.95), vec3(0.065, 1.35, 0.065), 0.015)), 3.0));
+#ifdef PHONE
+	if (p.z > -1.30) r = near2(r, vec2(p.z + 1.66, 3.0));
+	else {
+#endif
 	// the back wall with shelves and jars
 	r = near2(r, vec2(box3(p - vec3(0.0, 1.35, -2.02), vec3(1.80, 1.35, 0.04), 0.01), 2.0));
 	float shelf = box3(vec3(p.x, abs(p.y - 1.85) - 0.32, p.z + 1.86), vec3(1.55, 0.022, 0.15), 0.01);
@@ -158,6 +192,12 @@ vec2 stall(vec3 p) {
 	j.y = j.y - (up > 0.5 ? 0.32 : -0.32) - 0.022;
 	float size = 0.085 + 0.03 * fract(sin(cell * 12.9 + up * 4.7) * 43.7);
 	r = near2(r, vec2(can(j - vec3(0.0, size * 1.25, 0.0), size * 1.25, size, 0.025), 6.0));
+#ifdef PHONE
+	}
+#endif
+#ifdef PHONE
+	if (p.y < 2.0) return near2(r, vec2(2.28 - p.y, 3.0));
+#endif
 	// the roof and the snow on it
 	vec3 f = p - vec3(0.0, 2.98, -0.88);
 	f.yz = turn(f.yz, -0.16);
@@ -175,11 +215,30 @@ vec2 stall(vec3 p) {
 vec2 things(vec3 p) {
 	// lanterns
 	vec3 l = vec3(abs(p.x) - 1.28, p.y - 2.02, p.z - 0.72);
+#ifdef PHONE
+	float by = length(l - vec3(0.0, 0.12, 0.0)) - 0.36;
+	vec2 r = vec2(by, 5.0);
+	if (by < 0.2) {
+#endif
 	l.xy = turn(l.xy, 0.05 * sin(u_clock.x * 1.1 + sign(p.x)));
+#ifdef PHONE
+	r = vec2(can(l, 0.15, 0.115, 0.05), 4.0);
+#else
 	vec2 r = vec2(can(l, 0.15, 0.115, 0.05), 4.0);
+#endif
 	r = near2(r, vec2(min(can(vec3(l.x, abs(l.y) - 0.17, l.z), 0.022, 0.10, 0.01), stick(l, vec3(0.0, 0.17, 0.0), vec3(0.0, 0.42, 0.0), 0.008)), 5.0));
+#ifdef PHONE
+	}
+	float on = box3(p - vec3(0.35, 1.36, 0.1), vec3(1.25, 0.42, 0.45), 0.0);
+	if (on > 0.2) return near2(r, vec2(on, 5.0));
+#endif
 	// the kettle
 	vec3 k = p - u_pot.xyz;
+#ifdef PHONE
+	by = length(k) - 0.36;
+	if (by > 0.2) r = near2(r, vec2(by, 5.0));
+	else {
+#endif
 	k.xy = turn(k.xy, u_pot.w);
 	float kettle = egg(k, vec3(0.185, 0.145, 0.185));
 	kettle = max(kettle, -k.y - 0.11);
@@ -187,6 +246,9 @@ vec2 things(vec3 p) {
 	kettle = min(kettle, max(abs(length(k.xy - vec2(0.0, 0.10)) - 0.155) - 0.012, max(abs(k.z) - 0.014, -k.y + 0.08)));
 	kettle = min(kettle, length(k - vec3(0.0, 0.155, 0.0)) - 0.03);
 	r = near2(r, vec2(kettle, 5.0));
+#ifdef PHONE
+	}
+#endif
 	// the cup
 	vec3 c = p - vec3(0.52, 1.105, 0.16);
 	float w = length(c.xz);
@@ -212,6 +274,11 @@ vec2 things(vec3 p) {
 
 float tree(vec3 p, float s) {
 	p /= s;
+#ifdef PHONE
+	// phones: from some way off, the can around it will do
+	float off = max(length(p.xz) - 1.25, p.y - 3.8);
+	if (off > 0.35) return off * s;
+#endif
 	float layer = clamp(floor(p.y / 0.75), 0.0, 3.0);
 	float y = p.y - layer * 0.75;
 	float w = (1.15 - layer * 0.24) * (1.0 - y * 0.85);
@@ -222,7 +289,11 @@ float tree(vec3 p, float s) {
 }
 
 vec2 map(vec3 p) {
+#ifdef PHONE
+	vec2 r = vec2((p.y - (p.y > 0.95 ? 0.31 : ground(p.xz))) * 0.9, 1.0);
+#else
 	vec2 r = vec2((p.y - ground(p.xz)) * 0.9, 1.0);
+#endif
 	float far = box3(p - vec3(0.0, 1.6, -0.75), vec3(2.2, 1.75, 1.75), 0.0);
 	if (far > 0.3) r = near2(r, vec2(far, 3.0));
 	else {
@@ -232,6 +303,11 @@ vec2 map(vec3 p) {
 	}
 	r = near2(r, guest(p));
 	vec3 t = vec3(abs(p.x + 0.4), p.y, p.z);
+#ifdef PHONE
+	// nothing but the nearest tree can matter in the stall
+	float off = length(t.xz - vec2(4.0, -3.2)) - 1.3;
+	if (far < 0.3 && off > 0.3) return near2(r, vec2(min(off, 1.5), 9.0));
+#endif
 	float trees = min(tree(t - vec3(4.0, 0.0, -3.2), 1.0), tree(t - vec3(6.2, 0.1, -5.6), 1.35));
 	trees = min(trees, tree(t - vec3(2.5, 0.1, -6.6), 1.2));
 	trees = min(trees, tree(t - vec3(7.6, 0.1, -1.6), 1.1));
@@ -319,6 +395,11 @@ void main() {
 	vec3 l2 = vec3(1.28, 2.02, 0.78);
 	vec3 moon = normalize(vec3(0.42, 0.62, 0.30));
 
+#ifdef PHONE
+	const float FINE = 0.0016, MOST = 76.0, SHADE = 8.0, LEAP = 0.05, ROUGH = 0.02; // phones: fewer and longer steps
+#else
+	const float FINE = 0.0008, MOST = 118.0, SHADE = 20.0, LEAP = 0.035, ROUGH = 0.0;
+#endif
 	// one loop asks for the distance once a round. job: 0 along the view, 1-4 the slope, 5 6 7 shadows of the lanterns and the moon, 8 corners
 	float t = 0.0;
 	float id = 0.0;
@@ -339,7 +420,7 @@ void main() {
 	for (int i = 0; i < 190; i++) {
 		vec2 d = map(p);
 		if (job < 0.5) {
-			if (d.x < 0.0008 * (1.0 + t) || (steps > 105.0 && d.x < 0.02)) {
+			if (d.x < FINE * (1.0 + t) || (steps > MOST - 13.0 && d.x < 0.02 + ROUGH * t)) {
 				hit = p;
 				id = d.y;
 				job = 1.0;
@@ -347,7 +428,7 @@ void main() {
 			} else {
 				t += d.x;
 				steps += 1.0;
-				if (t > 26.0 || steps > 118.0) break;
+				if (t > 26.0 || steps > MOST) break;
 				p = u_from + rd * t;
 			}
 		} else if (job < 4.5) {
@@ -363,8 +444,17 @@ void main() {
 				far = length(way) - 0.42;
 				way = normalize(way);
 				s = 0.03;
-				p = start + way * s;
 				steps = 0.0;
+#ifdef PHONE
+				// phones: no shadow is looked for where the light doesn't reach anyway
+				if (dot(n, way) < -0.26) {
+					job = 6.0;
+					way = l2 - start;
+					far = length(way) - 0.42;
+					way = normalize(way);
+				}
+#endif
+				p = start + way * s;
 			}
 		} else if (job < 7.5) {
 			float k = job < 6.5 ? 9.0 : 14.0;
@@ -372,9 +462,13 @@ void main() {
 			if (job < 5.5) sh1 = min(sh1, v);
 			else if (job < 6.5) sh2 = min(sh2, v);
 			else sh3 = min(sh3, v);
-			s += clamp(d.x, 0.035, 0.6);
+#ifdef PHONE
+			s += clamp(d.x, LEAP + 0.16 * s, 0.6);
+#else
+			s += clamp(d.x, LEAP, 0.6);
+#endif
 			steps += 1.0;
-			if (s > far || v < 0.01 || steps > 20.0) {
+			if (s > far || v < 0.01 || steps > SHADE) {
 				job += 1.0;
 				steps = 0.0;
 				s = 0.03;
@@ -382,6 +476,13 @@ void main() {
 					way = l2 - start;
 					far = length(way) - 0.42;
 					way = normalize(way);
+				}
+#ifdef PHONE
+				if (job < 6.5 && dot(n, way) < -0.26) job = 7.0;
+				if (job > 6.5 && job < 7.5 && dot(n, moon) < 0.0) job = 8.0;
+				if (job > 6.5 && job < 7.5 && abs(hit.x) < 1.6 && abs(hit.y - 1.9) < 0.75 && abs(hit.z + 1.0) < 1.0) { job = 8.0; sh3 = 0.0; } // under the roof
+#endif
+				if (job < 6.5) {
 				} else if (job < 7.5) {
 					way = moon;
 					far = 7.0;

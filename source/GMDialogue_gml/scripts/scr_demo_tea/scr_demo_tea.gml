@@ -134,7 +134,7 @@ function DemoTea() : DemoPage("story/tea.yarn") constructor {
 	};
 
 	static draw = function(_x, _y, _w, _h, _size) {
-		var _gw = display_get_gui_width(), _gh = display_get_gui_height(), _k = sharp * (os_type == os_android || os_type == os_ios || os_browser != browser_not_a_browser ? 0.5 : 0.75), _e = talk.now, _p, _sw = script ? _w * 0.36 : 0;
+		var _gw = display_get_gui_width(), _gh = display_get_gui_height(), _k = sharp * (os_browser != browser_not_a_browser ? 0.5 : (os_type == os_android || os_type == os_ios ? (shot == shots.cup ? 0.34 : 0.38) : 0.75)), _e = talk.now, _p, _sw = script ? _w * 0.36 : 0;
 		if (sharp > 1) _k = sharp;
 		paint(max(16, round(_gw * _k)), max(16, round(_gh * _k)));
 		gpu_set_texfilter(true);

@@ -14,7 +14,10 @@ if (demo_switch("autotest") != "") {
 pages = demo_pages();
 page = undefined;
 marked = 0;
-film = demo_switch("show") != "" ? 0 : -1;       // the film for the README: every frame is saved as a picture
+reel = undefined;                                // a film clip: see DemoReel and demo_reel_start
+reel_canvas = -1;
+if (array_contains(["joke", "coin", "run", "two", "aurora", "ember", "hush"], string_split(demo_switch("show"), "-")[0])) reel = new DemoReel(demo_switch("show"));
+film = demo_switch("show") != "" && reel == undefined ? 0 : -1;       // the film for the README: every frame is saved as a picture
 shot_began = 0;
 shot_at = demo_switch("shots") != "" ? 0 : -1;   // pictures of all pages
 
@@ -28,6 +31,10 @@ close = function() {
 	page = undefined;
 };
 
+if (reel != undefined) {
+	random_set_seed(3);
+	demo_reel_start();
+}
 if (film >= 0) {
 	random_set_seed(3);
 	demo_film_start();

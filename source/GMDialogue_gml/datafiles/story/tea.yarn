@@ -63,7 +63,7 @@ title: Hush
 <<shot wide>>
 <<snow 0>>
 <<set $cups += 1>>
-Bruno: Listen.[pause/] Even the snow stops to hear it.
+Bruno: Listen. [pause/]Even the snow stops to hear it.
 <<shot guest>>
 <<mood Pip 0.2>>
 Pip: I can hear my own whiskers.

@@ -1,6 +1,10 @@
 var _w = display_get_gui_width(), _h = display_get_gui_height(), _u = demo_unit(), _size = 19 * _u, _pad = 16 * _u, _tall = _h > _w, _bar = _size * 3.2, i;
 draw_set_font(fnt_story);
 gpu_set_texfilter(true);
+if (reel != undefined) {
+	demo_reel_draw();
+	exit;
+}
 draw_rectangle_colour(0, 0, _w, _h, #0a1522, #0a1522, #1d3247, #1d3247, false);
 
 if (page == undefined) {

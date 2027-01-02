@@ -35,6 +35,27 @@ function t_read(_file) {
 	return string_split(_text, "\n");
 }
 
+/// The shaders of the demo's two scenes, and the story of the bridge with each of its endings
+function t_scenes() {
+	t_ok(shader_is_compiled(sh_stall), "sh_stall is compiled");
+	t_ok(shader_is_compiled(sh_bridge), "sh_bridge is compiled");
+	t_ok(shader_is_compiled(sh_bridge_glow), "sh_bridge_glow is compiled");
+	var _s = dialogue_load("story/bridge.yarn"), _want = ["friend", "paid", "broken"], _e, i, k, _n = ["shot", "mood", "laugh", "carry", "toss", "aside", "dash", "night"];
+	if (!t_ok(_s != undefined, "story/bridge.yarn is loaded")) return;
+	for (i = 0; i < array_length(_n); i++) dialogue_on_command(_s, _n[i], function() { });
+	for (i = 0; i < 3; i++) {
+		dialogue_reset(_s);
+		dialogue_start(_s, "Start");
+		_e = dialogue_next(_s);
+		for (k = 0; k < 40 && _e.type != DIALOGUE_OPTIONS; k++) _e = dialogue_next(_s);
+		t_is(array_length(_e.options), 3, "the bridge: options");
+		dialogue_choose(_s, i);
+		_e = dialogue_next(_s);
+		for (k = 0; k < 40 && _e.type != DIALOGUE_OPTIONS; k++) _e = dialogue_next(_s);
+		t_is(dialogue_get(_s, "$ending"), _want[i], "the bridge: ending");
+	}
+}
+
 // ------------------------------------------------------------------ the same as Yarn Spinner
 
 /// The functions that the stories of the comparison call

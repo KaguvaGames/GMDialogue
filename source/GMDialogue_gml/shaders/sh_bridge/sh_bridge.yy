@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_bridge",
+  "name":"sh_bridge",
+  "parent":{"name":"Shaders","path":"folders/Demo/Shaders.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

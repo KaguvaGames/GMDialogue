@@ -1,0 +1,88 @@
+// A troll, a fox and three ways over a bridge. What you choose changes the bridge, and the next morning remembers it
+title: Start
+---
+<<declare $coins = 1>>
+<<declare $ending = "">>
+<<shot troll>>
+<<mood Gurk -0.6>>
+Gurk: [big]Halt![/big] Who walks on my bridge?
+<<shot pip>>
+Pip: Only me. And my tail.
+<<shot troll>>
+<<mood Gurk -0.2>>
+Gurk: Nobody gets over it. Not without... [pause/]hm. I forgot the rest.
+<<jump Choice>>
+===
+title: Choice
+---
+<<shot wide>>
+Pip: [i]What now?[/i]
+-> Tell him a joke
+    <<jump Joke>>
+-> Give him a coin <<if $coins > 0>>
+    <<jump Coin>>
+-> Run!
+    <<jump Run>>
+===
+title: Joke
+---
+<<shot pip>>
+Pip: Why is a bridge never lost?
+<<shot troll>>
+Gurk: Why?
+<<shot pip>>
+Pip: It is always on [b]both sides[/b]!
+<<shot troll>>
+<<mood Gurk 1>>
+<<laugh>>
+Gurk: [shake]HA! HA! HA![/shake]
+<<shot near>>
+Gurk: I will carry you, little one.
+<<carry>>
+<<set $ending = "friend">>
+<<jump Morning>>
+===
+title: Coin
+---
+<<shot near>>
+<<set $coins -= 1>>
+<<toss>>
+<<shot troll>>
+<<mood Gurk 0.6>>
+Gurk: [wave]Shiny.[/wave] I like shiny.
+<<shot near>>
+<<aside>>
+<<set $ending = "paid">>
+<<jump Morning>>
+===
+title: Run
+---
+<<shot wide>>
+<<mood Gurk -1>>
+<<dash>>
+Gurk: That was my only bridge.
+Pip: It was a [i]good[/i] bridge.
+<<set $ending = "broken">>
+<<jump Morning>>
+===
+title: Morning
+---
+<<night>>
+<<if $ending == "friend">>
+    <<mood Gurk 1>>
+    <<shot troll>>
+    Gurk: The little one with the joke! I still laugh.
+<<elseif $ending == "paid">>
+    <<mood Gurk 0.4>>
+    <<shot troll>>
+    Gurk: I wear it every day. Look how it shines!
+<<else>>
+    <<mood Gurk -0.3>>
+    <<shot troll>>
+    Gurk: I mended it all night. [b]Walk[/b] this time.
+<<endif>>
+-> Once more
+    <<set $coins = 1>>
+    <<jump Choice>>
+-> Good day, Gurk
+===
